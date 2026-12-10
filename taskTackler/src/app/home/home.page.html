@@ -2,10 +2,123 @@
 
 <ion-content class="ion-padding">
 
-  <h1>Welcome Back!</h1>
+  <h1>Today's Recommendation</h1>
+
+  <p>
+    Not sure where to start? TaskTackler recommends
+    the highest-priority task based on importance,
+    urgency, and effort.
+  </p>
+
+  <ion-card *ngIf="recommendedTask">
+
+    <ion-card-header>
+
+      <ion-card-title>
+        {{ recommendedTask.title }}
+      </ion-card-title>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        <strong>Importance:</strong>
+        {{ recommendedTask.importance }}/5
+      </p>
+
+      <p>
+        <strong>Difficulty:</strong>
+        {{ recommendedTask.difficulty }}/5
+      </p>
+
+      <p>
+        <strong>Estimated Time:</strong>
+        {{ recommendedTask.estimatedMinutes }}
+        minutes
+      </p>
+
+      <p>
+        <strong>Due:</strong>
+        {{ recommendedTask.dueDate }}
+      </p>
+
+      <hr>
+
+      <p>
+        Recommended because it provides the best
+        balance of urgency, importance, and effort.
+      </p>
+
+      <ion-button
+        expand="block"
+        color="success"
+        (click)="completeRecommendedTask()">
+
+        Complete This Task
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-card *ngIf="!recommendedTask">
+
+    <ion-card-content>
+
+      <h2>You're all caught up!</h2>
+
+      <p>
+        No unfinished tasks found.
+      </p>
+
+      <ion-button
+        expand="block"
+        routerLink="/tasks">
+
+        Add a Task
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-card>
+
+    <ion-card-header>
+
+      <ion-card-title>
+        Progress
+      </ion-card-title>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        <strong>Completed:</strong>
+        {{ completedTasks }}
+      </p>
+
+      <p>
+        <strong>Total Tasks:</strong>
+        {{ totalTasks }}
+      </p>
+
+      <p>
+        <strong>Remaining:</strong>
+        {{ totalTasks - completedTasks }}
+      </p>
+
+    </ion-card-content>
+
+  </ion-card>
 
   <ion-button
     expand="block"
+    color="primary"
     routerLink="/tasks">
 
     Manage Tasks
@@ -14,17 +127,10 @@
 
   <ion-button
     expand="block"
-    routerLink="/decide">
+    fill="outline"
+    (click)="findBestTask()">
 
-    Help Me Decide
-
-  </ion-button>
-
-  <ion-button
-    expand="block"
-    routerLink="/stats">
-
-    Statistics
+    Refresh Recommendation
 
   </ion-button>
 

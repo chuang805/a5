@@ -1,12 +1,11 @@
 <app-header></app-header>
 
-<ion-content class="ion-padding">
+<ion-content class="ion-padding task-page">
 
-  <h1>Task Brain Dump</h1>
+  <h1 class="page-title">Task Brain Dump</h1>
 
-  <p>
-    Add everything you need to do, and TaskTackler
-    will help you decide what to work on next.
+  <p class="page-subtitle">
+    Add a task and let TaskTackler help you decide what to do next.
   </p>
 
   <ion-item>
@@ -17,55 +16,175 @@
     </ion-input>
   </ion-item>
 
-  <ion-item>
-    <ion-input
-      type="number"
-      label="Importance (1-5)"
-      labelPlacement="floating"
-      [(ngModel)]="importance">
-    </ion-input>
-  </ion-item>
+  <h3 class="section-title">Importance</h3>
 
-  <ion-item>
-    <ion-input
-      type="number"
-      label="Difficulty (1-5)"
-      labelPlacement="floating"
-      [(ngModel)]="difficulty">
-    </ion-input>
-  </ion-item>
+  <div class="button-group">
 
-  <ion-item>
-    <ion-input
-      type="number"
-      label="Estimated Minutes"
-      labelPlacement="floating"
-      [(ngModel)]="estimatedMinutes">
-    </ion-input>
-  </ion-item>
+    <ion-button
+      class="option-button"
+      [class.selected]="importance === 1"
+      (click)="importance = 1">
 
-  <ion-item>
-    <ion-input
-      type="date"
-      label="Due Date"
-      labelPlacement="floating"
-      [(ngModel)]="dueDate">
-    </ion-input>
-  </ion-item>
+      Low
 
-  <br>
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="importance === 3"
+      (click)="importance = 3">
+
+      Medium
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="importance === 5"
+      (click)="importance = 5">
+
+      High
+
+    </ion-button>
+
+  </div>
+
+  <h3 class="section-title">Difficulty</h3>
+
+  <div class="button-group">
+
+    <ion-button
+      class="option-button"
+      [class.selected]="difficulty === 1"
+      (click)="difficulty = 1">
+
+      Easy
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="difficulty === 3"
+      (click)="difficulty = 3">
+
+      Medium
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="difficulty === 5"
+      (click)="difficulty = 5">
+
+      Hard
+
+    </ion-button>
+
+  </div>
+
+  <h3 class="section-title">Time Required</h3>
+
+  <div class="button-group">
+
+    <ion-button
+      class="option-button"
+      [class.selected]="estimatedMinutes === 5"
+      (click)="estimatedMinutes = 5">
+
+      5m
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="estimatedMinutes === 15"
+      (click)="estimatedMinutes = 15">
+
+      15m
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="estimatedMinutes === 30"
+      (click)="estimatedMinutes = 30">
+
+      30m
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="estimatedMinutes === 60"
+      (click)="estimatedMinutes = 60">
+
+      1hr
+
+    </ion-button>
+
+  </div>
+
+  <h3 class="section-title">Due Date</h3>
+
+  <div class="button-group">
+
+    <ion-button
+      class="option-button"
+      [class.selected]="dueDate === 'Today'"
+      (click)="dueDate = 'Today'">
+
+      Today
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="dueDate === 'Tomorrow'"
+      (click)="dueDate = 'Tomorrow'">
+
+      Tomorrow
+
+    </ion-button>
+
+    <ion-button
+      class="option-button"
+      [class.selected]="dueDate === 'This Week'"
+      (click)="dueDate = 'This Week'">
+
+      This Week
+
+    </ion-button>
+
+  </div>
+
+  <p
+    *ngIf="errorMessage"
+    class="error-message">
+
+    {{ errorMessage }}
+
+  </p>
 
   <ion-button
     expand="block"
+    class="add-task-button"
     (click)="addTask()">
 
     Add Task
 
   </ion-button>
 
-  <h2>Your Tasks</h2>
+  <h2 class="task-list-title">
+    Your Tasks
+  </h2>
 
-  <ion-card *ngFor="let task of tasks">
+  <p *ngIf="tasks.length === 0">
+    No tasks yet. Add one above!
+  </p>
+
+  <ion-card
+    *ngFor="let task of tasks"
+    class="task-card">
 
     <ion-card-header>
 
@@ -88,25 +207,24 @@
       </p>
 
       <p>
-        <strong>Estimated Time:</strong>
+        <strong>Time:</strong>
         {{ task.estimatedMinutes }}
         minutes
       </p>
 
       <p>
-        <strong>Due Date:</strong>
+        <strong>Due:</strong>
         {{ task.dueDate }}
       </p>
 
       <p>
         <strong>Status:</strong>
-
-        {{ task.completed ? '✅ Completed' : '⏳ Pending' }}
+        {{ task.completed ? 'Completed' : 'Pending' }}
       </p>
 
       <ion-button
         size="small"
-        color="success"
+        class="complete-button"
         [disabled]="task.completed"
         (click)="completeTask(task.id)">
 
@@ -116,7 +234,7 @@
 
       <ion-button
         size="small"
-        color="danger"
+        class="delete-button"
         (click)="deleteTask(task.id)">
 
         Delete

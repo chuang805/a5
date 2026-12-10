@@ -1,0 +1,43 @@
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.section-title {
+  margin-top: 20px;
+}
+
+.button-group {
+  margin-bottom: 16px;
+}
+
+.option-btn {
+
+  --background: #ffffff;
+  --color: #1f3b4d;
+
+  margin-right: 8px;
+  margin-bottom: 8px;
+
+  border-radius: 16px;
+
+}
+
+.selected {
+
+  --background: #2fb7a5;
+  --color: white;
+}
+
+.task-card {
+  border-radius: 16px;
+}
+
+.error-message {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.add-task-button {
+  margin-top: 12px;
+}

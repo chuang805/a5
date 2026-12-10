@@ -1,37 +1,103 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+/* Global Font */
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+* {
+  font-family: 'Poppins', sans-serif;
+}
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+/* App Background */
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+ion-content {
+  --background: #f4f7f9;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* Header */
+
+ion-toolbar {
+  --background: #1f3b4d;
+  --color: white;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3 {
+  color: #1f3b4d;
+  font-weight: 700;
+}
+
+/* Buttons */
+
+ion-button {
+
+  --background: #2fb7a5;
+
+  --color: white;
+
+  --border-radius: 16px;
+
+  text-transform: none;
+
+  font-weight: 600;
+
+  min-height: 48px;
+}
+
+/* Selected task options */
+
+.selected {
+
+  --background: #1f3b4d !important;
+
+  --color: white !important;
+
+}
+
+/* Cards */
+
+ion-card {
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,.10);
+
+  margin-top: 12px;
+}
+
+/* Form Items */
+
+ion-item {
+
+  --background: white;
+
+  border-radius: 12px;
+
+  margin-top: 10px;
+}
+
+/* Error Message */
+
+.error-message {
+
+  color: #d9534f;
+
+  font-weight: 600;
+
+  margin-top: 10px;
+}
+
+/* Button groups on task page */
+
+.button-group {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 16px;
+}

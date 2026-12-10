@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular';
 
 import { HeaderComponent } from '../header/header.component';
+import { RouterLink } from '@angular/router';
 
 interface Task {
   id: number;
@@ -16,6 +17,7 @@ interface Task {
 
 @Component({
   selector: 'app-stats',
+  standalone: true,
   templateUrl: './stats.page.html',
   styleUrls: ['./stats.page.scss'],
   imports: [
@@ -25,7 +27,8 @@ interface Task {
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-    HeaderComponent
+    HeaderComponent,
+    RouterLink
   ]
 })
 export class StatsPage {

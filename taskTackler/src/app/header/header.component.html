@@ -1,5 +1,5 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar>
 
     <ion-title>
       TaskTackler
@@ -7,19 +7,15 @@
 
     <ion-buttons slot="end">
 
-      <ion-button routerLink="/">
+      <ion-button [routerLink]="['/home']">
         Home
       </ion-button>
 
-      <ion-button routerLink="/tasks">
+      <ion-button [routerLink]="['/tasks']">
         Tasks
       </ion-button>
 
-      <ion-button routerLink="/decide">
-        Decide
-      </ion-button>
-
-      <ion-button routerLink="/stats">
+      <ion-button [routerLink]="['/stats']">
         Stats
       </ion-button>
 

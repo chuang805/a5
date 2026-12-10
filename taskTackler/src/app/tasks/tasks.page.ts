@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 import { HeaderComponent } from '../header/header.component';
+import { RouterLink } from '@angular/router';
 
 interface Task {
   id: number;
@@ -27,23 +28,22 @@ interface Task {
 
 @Component({
   selector: 'app-tasks',
+  standalone: true,
   templateUrl: './tasks.page.html',
   styleUrls: ['./tasks.page.scss'],
   imports: [
     CommonModule,
     FormsModule,
-
     IonContent,
     IonButton,
     IonItem,
     IonInput,
-
     IonCard,
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-
-    HeaderComponent
+    HeaderComponent,
+    RouterLink
   ]
 })
 export class TasksPage {
@@ -55,6 +55,7 @@ export class TasksPage {
   difficulty = 3;
   estimatedMinutes = 30;
   dueDate = '';
+  errorMessage = '';
 
   constructor() {
     this.loadTasks();
@@ -62,7 +63,10 @@ export class TasksPage {
 
   addTask() {
 
+    this.errorMessage = '';
+
     if (!this.title.trim()) {
+      this.errorMessage = 'Please enter a task title.';
       return;
     }
 

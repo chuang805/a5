@@ -11,6 +11,7 @@ import {
 } from '@ionic/angular';
 
 import { HeaderComponent } from '../header/header.component';
+import { RouterLink } from '@angular/router';
 
 interface Task {
   id: number;
@@ -24,20 +25,19 @@ interface Task {
 
 @Component({
   selector: 'app-decide',
+  standalone: true,
   templateUrl: './decide.page.html',
   styleUrls: ['./decide.page.scss'],
   imports: [
     CommonModule,
-
     IonContent,
     IonButton,
-
     IonCard,
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-
-    HeaderComponent
+    HeaderComponent,
+    RouterLink
   ]
 })
 export class DecidePage {
