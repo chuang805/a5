@@ -4,12 +4,10 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
-  IonProgressBar
+  IonButton
 } from '@ionic/angular';
+
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -20,22 +18,10 @@ import {
     IonToolbar,
     IonTitle,
     IonContent,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardContent,
-    IonProgressBar
-  ]
+    IonButton,
+    RouterLink
+  ],
 })
 export class HomePage {
-
-  recommendedTask = {
-    title: 'Study for INF 133',
-    dueDate: 'Tomorrow'
-  };
-
-  completionRate = 0.6;
-
   constructor() {}
-
 }

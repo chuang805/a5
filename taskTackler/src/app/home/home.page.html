@@ -6,24 +6,30 @@
 
 <ion-content class="ion-padding">
 
-  <h1>Today's Focus</h1>
+  <h1>Welcome Back!</h1>
 
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>
-        {{ recommendedTask.title }}
-      </ion-card-title>
-    </ion-card-header>
+  <ion-button
+    expand="block"
+    routerLink="/tasks">
 
-    <ion-card-content>
-      Due: {{ recommendedTask.dueDate }}
-    </ion-card-content>
-  </ion-card>
+    Manage Tasks
 
-  <h3>Daily Progress</h3>
+  </ion-button>
 
-  <ion-progress-bar
-    [value]="completionRate">
-  </ion-progress-bar>
+  <ion-button
+    expand="block"
+    routerLink="/decide">
+
+    Help Me Decide
+
+  </ion-button>
+
+  <ion-button
+    expand="block"
+    routerLink="/stats">
+
+    Statistics
+
+  </ion-button>
 
 </ion-content>

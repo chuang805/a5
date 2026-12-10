@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Can't Decide?</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button
+    expand="block"
+    (click)="chooseTask()">
+
+    Pick My Next Task
+
+  </ion-button>
+
+  <ion-card
+    *ngIf="recommendedTask">
+
+    <ion-card-header>
+      <ion-card-title>
+
+        {{ recommendedTask.title }}
+
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      Importance:
+      {{ recommendedTask.importance }}
+
+      <br>
+
+      Difficulty:
+      {{ recommendedTask.difficulty }}
+
+      <br>
+
+      Estimated:
+      {{ recommendedTask.estimatedMinutes }} mins
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>
