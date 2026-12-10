@@ -15,6 +15,7 @@ import {
 
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { HeaderComponent } from '../header/header.component';
 
 interface Task {
   id: number;
@@ -40,7 +41,8 @@ interface Task {
     IonCard,
     IonCardHeader,
     IonCardTitle,
-    IonCardContent
+    IonCardContent,
+    HeaderComponent
   ]
 })
 export class TasksPage {

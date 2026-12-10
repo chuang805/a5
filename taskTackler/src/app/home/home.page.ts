@@ -8,6 +8,7 @@ import {
 } from '@ionic/angular';
 
 import { RouterLink } from '@angular/router';
+import { HeaderComponent } from '../header/header.component';
 
 @Component({
   selector: 'app-home',
@@ -19,7 +20,8 @@ import { RouterLink } from '@angular/router';
     IonTitle,
     IonContent,
     IonButton,
-    RouterLink
+    RouterLink,
+    HeaderComponent
   ],
 })
 export class HomePage {

@@ -1,53 +1,48 @@
 import { Component } from '@angular/core';
-import { Task } from '../../models/task.model';
+import { CommonModule } from '@angular/common';
+
+import {
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonButton,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardContent
+} from '@ionic/angular';
+
+import { HeaderComponent } from '../header/header.component';
 
 @Component({
   selector: 'app-decide',
   templateUrl: './decide.page.html',
-  styleUrls: ['./decide.page.scss']
+  styleUrls: ['./decide.page.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardContent,
+    HeaderComponent
+  ]
 })
 export class DecidePage {
 
-  recommendedTask?: Task;
-
-  chooseTask() {
-
-    const saved =
-      localStorage.getItem('tasks');
-
-    if (!saved) {
-      return;
-    }
-
-    const tasks: Task[] =
-      JSON.parse(saved);
-
-    const unfinished =
-      tasks.filter(
-        t => !t.completed
-      );
-
-    if (unfinished.length === 0) {
-      return;
-    }
-
-    unfinished.sort((a, b) => {
-
-      const scoreA =
-        a.importance * 5 -
-        a.difficulty;
-
-      const scoreB =
-        b.importance * 5 -
-        b.difficulty;
-
-      return scoreB - scoreA;
-
-    });
-
-    this.recommendedTask =
-      unfinished[0];
-
-  }
+  recommendedTask = {
+    title: 'Study for INF 133',
+    importance: 5,
+    difficulty: 3,
+    estimatedMinutes: 45
+  };
 
 }
