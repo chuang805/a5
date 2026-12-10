@@ -1,9 +1,33 @@
 <app-header></app-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">stats</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <h1>Statistics</h1>
+
+  <p>
+    Track your productivity and task completion.
+  </p>
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>
+        Productivity Overview
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>Total Tasks: {{ tasks.length }}</p>
+
+      <p>Completed Tasks: {{ completedCount }}</p>
+
+      <p>Remaining Tasks: {{ pendingCount }}</p>
+
+      <p>Completion Rate: {{ completionRate }}%</p>
+
+    </ion-card-content>
+
+  </ion-card>
+
 </ion-content>

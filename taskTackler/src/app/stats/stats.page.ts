@@ -1,17 +1,79 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular';
+
 import { HeaderComponent } from '../header/header.component';
+
+interface Task {
+  id: number;
+  title: string;
+  importance: number;
+  difficulty: number;
+  estimatedMinutes: number;
+  dueDate: string;
+  completed: boolean;
+}
 
 @Component({
   selector: 'app-stats',
   templateUrl: './stats.page.html',
   styleUrls: ['./stats.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, HeaderComponent],
+  imports: [
+    CommonModule,
+    IonContent,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardContent,
+    HeaderComponent
+  ]
 })
-export class StatsPage implements OnInit {
-  constructor() {}
+export class StatsPage {
 
-  ngOnInit() {}
+  tasks: Task[] = [];
+
+  constructor() {
+    this.loadTasks();
+  }
+
+  loadTasks() {
+
+    const savedTasks =
+      localStorage.getItem('tasks');
+
+    if (savedTasks) {
+      this.tasks = JSON.parse(savedTasks);
+    }
+
+  }
+
+  get completedCount(): number {
+
+    return this.tasks.filter(
+      task => task.completed
+    ).length;
+
+  }
+
+  get pendingCount(): number {
+
+    return this.tasks.filter(
+      task => !task.completed
+    ).length;
+
+  }
+
+  get completionRate(): number {
+
+    if (this.tasks.length === 0) {
+      return 0;
+    }
+
+    return Math.round(
+      (this.completedCount /
+      this.tasks.length) * 100
+    );
+
+  }
+
 }

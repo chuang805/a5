@@ -1,20 +1,39 @@
 <app-header></app-header>
-<ion-card *ngIf="recommendedTask">
-  <ion-card-content>
 
-    Importance:
-    {{ recommendedTask?.importance }}
+<ion-content class="ion-padding">
 
-    <br>
+  <h1>I Can't Decide</h1>
 
-    Difficulty:
-    {{ recommendedTask?.difficulty }}
+  <p>
+    Let TaskTackler choose the best next task for you.
+  </p>
 
-    <br>
+  <ion-button
+    expand="block"
+    (click)="chooseTask()">
+    Pick My Next Task
+  </ion-button>
 
-    Estimated:
-    {{ recommendedTask?.estimatedMinutes }} mins
+  <ion-card *ngIf="recommendedTask">
 
-  </ion-card-content>
+    <ion-card-header>
+      <ion-card-title>
+        {{ recommendedTask.title }}
+      </ion-card-title>
+    </ion-card-header>
 
-</ion-card>
+    <ion-card-content>
+
+      <p>Importance: {{ recommendedTask.importance }}</p>
+
+      <p>Difficulty: {{ recommendedTask.difficulty }}</p>
+
+      <p>Estimated Time: {{ recommendedTask.estimatedMinutes }} mins</p>
+
+      <p>Due Date: {{ recommendedTask.dueDate }}</p>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>

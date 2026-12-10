@@ -1,15 +1,55 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Task Brain Dump</ion-title>
-  </ion-toolbar>
-</ion-header>
+<app-header></app-header>
 
 <ion-content class="ion-padding">
 
+  <h1>Task Brain Dump</h1>
+
+  <p>
+    Add everything you need to do, and TaskTackler
+    will help you decide what to work on next.
+  </p>
+
   <ion-item>
     <ion-input
-      placeholder="Add a task..."
-      [(ngModel)]="newTask">
+      label="Task Title"
+      labelPlacement="floating"
+      [(ngModel)]="title">
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input
+      type="number"
+      label="Importance (1-5)"
+      labelPlacement="floating"
+      [(ngModel)]="importance">
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input
+      type="number"
+      label="Difficulty (1-5)"
+      labelPlacement="floating"
+      [(ngModel)]="difficulty">
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input
+      type="number"
+      label="Estimated Minutes"
+      labelPlacement="floating"
+      [(ngModel)]="estimatedMinutes">
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input
+      type="date"
+      label="Due Date"
+      labelPlacement="floating"
+      [(ngModel)]="dueDate">
     </ion-input>
   </ion-item>
 
@@ -23,15 +63,14 @@
 
   </ion-button>
 
-  <ion-card
-    *ngFor="let task of tasks">
+  <h2>Your Tasks</h2>
+
+  <ion-card *ngFor="let task of tasks">
 
     <ion-card-header>
 
       <ion-card-title>
-
         {{ task.title }}
-
       </ion-card-title>
 
     </ion-card-header>
@@ -39,16 +78,37 @@
     <ion-card-content>
 
       <p>
-        Status:
+        <strong>Importance:</strong>
+        {{ task.importance }}
+      </p>
 
-        {{ task.completed ? 'Completed' : 'Pending' }}
+      <p>
+        <strong>Difficulty:</strong>
+        {{ task.difficulty }}
+      </p>
+
+      <p>
+        <strong>Estimated Time:</strong>
+        {{ task.estimatedMinutes }}
+        minutes
+      </p>
+
+      <p>
+        <strong>Due Date:</strong>
+        {{ task.dueDate }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+
+        {{ task.completed ? '✅ Completed' : '⏳ Pending' }}
       </p>
 
       <ion-button
         size="small"
         color="success"
-        (click)="completeTask(task.id)"
-        [disabled]="task.completed">
+        [disabled]="task.completed"
+        (click)="completeTask(task.id)">
 
         Complete
 

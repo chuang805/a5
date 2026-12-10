@@ -1,8 +1,5 @@
 import { Component } from '@angular/core';
 import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
   IonContent,
   IonButton,
   IonItem,
@@ -15,11 +12,16 @@ import {
 
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+
 import { HeaderComponent } from '../header/header.component';
 
 interface Task {
   id: number;
   title: string;
+  importance: number;
+  difficulty: number;
+  estimatedMinutes: number;
+  dueDate: string;
   completed: boolean;
 }
 
@@ -27,21 +29,20 @@ interface Task {
   selector: 'app-tasks',
   templateUrl: './tasks.page.html',
   styleUrls: ['./tasks.page.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
+
     IonContent,
     IonButton,
     IonItem,
     IonInput,
+
     IonCard,
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
+
     HeaderComponent
   ]
 })
@@ -49,7 +50,11 @@ export class TasksPage {
 
   tasks: Task[] = [];
 
-  newTask = '';
+  title = '';
+  importance = 3;
+  difficulty = 3;
+  estimatedMinutes = 30;
+  dueDate = '';
 
   constructor() {
     this.loadTasks();
@@ -57,38 +62,45 @@ export class TasksPage {
 
   addTask() {
 
-    if (!this.newTask.trim()) {
+    if (!this.title.trim()) {
       return;
     }
 
     const task: Task = {
       id: Date.now(),
-      title: this.newTask,
+      title: this.title,
+      importance: this.importance,
+      difficulty: this.difficulty,
+      estimatedMinutes: this.estimatedMinutes,
+      dueDate: this.dueDate,
       completed: false
     };
 
     this.tasks.push(task);
 
-    this.newTask = '';
+    this.title = '';
+    this.importance = 3;
+    this.difficulty = 3;
+    this.estimatedMinutes = 30;
+    this.dueDate = '';
 
     this.saveTasks();
   }
 
   completeTask(id: number) {
 
-    this.tasks = this.tasks.map(task => {
+    const task = this.tasks.find(
+      task => task.id === id
+    );
 
-      if (task.id === id) {
-        return {
-          ...task,
-          completed: true
-        };
-      }
+    if (task) {
 
-      return task;
-    });
+      task.completed = true;
 
-    this.saveTasks();
+      this.saveTasks();
+
+    }
+
   }
 
   deleteTask(id: number) {
@@ -115,7 +127,10 @@ export class TasksPage {
       localStorage.getItem('tasks');
 
     if (savedTasks) {
-      this.tasks = JSON.parse(savedTasks);
+
+      this.tasks =
+        JSON.parse(savedTasks);
+
     }
 
   }
